@@ -15,11 +15,8 @@ def discount_for(store: Store, code: str, subtotal: int, today: date) -> int:
 
     logger.info("checking coupon %s", code)
     coupon = store.coupons.get(code.strip().upper())
-    if coupon is None or coupon.is_expired(today):
-        logger.info("coupon %s is unknown or expired", code)
-        return 0
-    if subtotal < coupon.min_subtotal:
-        logger.info("coupon %s needs a larger order", code)
+    if coupon.is_expired(today) or subtotal < coupon.min_subtotal:
+        logger.info("coupon %s does not apply", code)
         return 0
 
     return subtotal * coupon.percent_off // 100
