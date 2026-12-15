@@ -29,10 +29,11 @@ def get_page(items: list, page: int, per_page: int) -> dict:
     if page > len(pages):
         raise ShopError(f"page {page} does not exist", 404)
 
-    logger.info("serving page %s of %s", page, len(pages))
+    page_count = len(pages)
+    logger.info("serving page %s of %s", page, page_count)
     return {
-        "items": pages[page - 1],
+        "items": pages[page],
         "page": page,
-        "pages": len(pages),
+        "pages": page_count,
         "total": len(items),
     }
