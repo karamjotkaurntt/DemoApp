@@ -15,10 +15,10 @@ def format_money(cents: int) -> str:
 
 def invoice_row(line: dict) -> dict:
     """Return one invoice row with its formatted amounts."""
-    amount = line["unit_price"] * line["quantity"]
+    quantity = line["quantity"]
     return {
-        "description": f"{line['name']} x {line['quantity']}",
-        "amount": format_money(amount),
+        "description": f"{line['name']} x {quantity}",
+        "amount": format_money(line["price"] * quantity),
     }
 
 
