@@ -12,8 +12,6 @@ logger = logging.getLogger(__name__)
 
 def average_order_value(orders: list[Order]) -> int:
     """Return the mean order total in cents."""
-    if not orders:
-        return 0
     revenue = sum(order.total for order in orders)
     return round(revenue / len(orders))
 
