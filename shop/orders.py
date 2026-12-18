@@ -52,7 +52,11 @@ def create_order(
     lines = build_lines(store, items)
     subtotal = calculate_subtotal(lines)
     discount = discount_for(store, coupon_code, subtotal, today)
-    shipping = shipping_cost(subtotal, customer.country)
+    weight = sum(
+        store.product(line["product_id"]).weight_kg * line["quantity"]
+        for line in lines
+    )
+    shipping = shipping_cost(subtotal, customer.country, weight)
     reserve(store, lines)
 
     order = Order(
