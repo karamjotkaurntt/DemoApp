@@ -1,6 +1,7 @@
 # Demo shop
 
-A small online shop API. Data lives in memory, so restarting the app resets it.
+A small online shop API. Data lives in memory, so restarting the app resets it,
+including stock and orders.
 All money values are whole cents.
 
 ## Run
