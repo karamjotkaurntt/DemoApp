@@ -30,4 +30,5 @@ def product_summary(product: Product) -> dict:
         "name": product.name,
         "price": product.price,
         "in_stock": product.stock > 0,
+        "weight_kg": product.weight_kg,
     }
